@@ -489,6 +489,8 @@ LANGUAGES_VOCID = 'languages'
 EN_LABELS_TITLE_CASE = env.bool('EN_LABELS_TITLE_CASE', default=True)
 
 ANGEWANDTE_API_KEY = env.str('ANGEWANDTE_API_KEY', default='')
+BASEAUTH_API_BASE = env.str('BASEAUTH_API_BASE', default='')
+BASEAUTH_API_KEY = env.str('BASEAUTH_API_KEY', default='')
 PRIMO_API_URL = env.str(
     'PRIMO_API_URL', default='https://apigw.obvsg.at/primo/v1/search'
 )
@@ -503,6 +505,12 @@ ACCEPT_LANGUAGE_HEADER = {'Accept-Language': get_language_lazy()}
 
 # Autosuggest
 SOURCES = {
+    'BASEAUTH_AUTOCOMPLETE': {
+        apiconfig.URL: f'{BASEAUTH_API_BASE}autocomplete/',
+        apiconfig.QUERY_FIELD: 'q',
+        apiconfig.PAYLOAD: {'type': 'user', 'limit': 10},
+        apiconfig.HEADER: {'X-API-KEY': BASEAUTH_API_KEY},
+    },
     'ANGEWANDTE_PERSON': {
         apiconfig.URL: f'{SITE_URL}autosuggest/v1/persons/',
         apiconfig.QUERY_FIELD: 'q',
@@ -654,6 +662,11 @@ SOURCES = {
     },
 }
 
+BASEAUTH_AUTOCOMPLETE_MAPPING = {
+    'source': 'id',
+    'label': 'label',
+}
+
 ANGEWANDTE_MAPPING = {
     'source': 'uuid',
     'label': 'label',
@@ -713,6 +726,10 @@ PRIMO_MAPPING = {
 
 
 RESPONSE_MAPS = {
+    'BASEAUTH_AUTOCOMPLETE': {
+        apiconfig.DIRECT: BASEAUTH_AUTOCOMPLETE_MAPPING,
+        apiconfig.RULES: {'source_name': {apiconfig.RULE: '"base"'}},
+    },
     'ANGEWANDTE_PERSON': {
         apiconfig.DIRECT: ANGEWANDTE_MAPPING,
         apiconfig.RULES: {'source_name': {apiconfig.RULE: '"Angewandte"'}},
@@ -828,6 +845,9 @@ CONTRIBUTORS = ('GND_PERSON', 'GND_INSTITUTION', 'VIAF_PERSON', 'VIAF_INSTITUTIO
 
 if 'uni-ak.ac.at' in SITE_URL:
     CONTRIBUTORS = tuple(x for x in ['ANGEWANDTE_PERSON', *CONTRIBUTORS])
+
+if BASEAUTH_API_KEY and BASEAUTH_API_BASE:
+    CONTRIBUTORS = tuple(x for x in ['BASEAUTH_AUTOCOMPLETE', *CONTRIBUTORS])
 
 if PELIAS_API_KEY:
     PLACES = ('PELIAS',)
