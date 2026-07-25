@@ -72,6 +72,18 @@ Default: `''`
 
 The API key for the base API of Angewandte.
 
+### `BASEAUTH_API_BASE`
+
+Default: `''`
+
+The base URL for the baseauth API used by the contributors autosuggest, including a trailing slash. For a production server this might look something like `https://your.base.domain/auth/api/v1/`. For a local dev environment it might rather be something like http://127.0.0.1:8000/api/v1/.
+
+### `BASEAUTH_API_KEY`
+
+Default: `''`
+
+The API key for this Portfolio instance, as it is defined in the baseauth admin. The baseauth source is only added to the contributors autosuggest if both this and BASEAUTH_API_BASE are set.
+
 ### `BEHIND_PROXY`
 
 Default: `True`
